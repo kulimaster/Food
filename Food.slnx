@@ -1,0 +1,22 @@
+<Solution>
+    <Folder Name="/SolutionItems/">
+        <File Path=".ai\architecture.md" />
+        <File Path=".ai\context.md" />
+        <File Path=".ai\current-feature.md" />
+        <File Path=".ai\prompts\prompt-api.md" />
+        <File Path=".ai\prompts\prompt-application.md" />
+        <File Path=".ai\prompts\prompt-domain.md" />
+        <File Path=".ai\prompts\prompt-infrastructure.md" />
+        <File Path=".ai\prompts\prompt-tests.md" />
+        <File Path=".ai\workflows\feature-development-flow.md" />
+        <File Path=".editorconfig" />
+        <File Path="AGENTS.md" />
+    </Folder>
+    <Folder Name="/src/">
+        <Project Path="src/Food.Api/Food.Api.csproj" />
+        <Project Path="src/Food.Application/Food.Application.csproj" />
+        <Project Path="src/Food.Domain/Food.Domain.csproj" />
+        <Project Path="src/Food.Infrastructure/Food.Infrastructure.csproj" />
+        <Project Path="src/Food.Share/Food.Share.csproj" />
+    </Folder>
+</Solution>
