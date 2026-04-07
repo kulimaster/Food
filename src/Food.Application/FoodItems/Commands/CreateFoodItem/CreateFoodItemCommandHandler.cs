@@ -17,7 +17,6 @@ public sealed class CreateFoodItemCommandHandler : IRequestHandler<CreateFoodIte
     {
         var entity = new FoodItem
         {
-            Id = Guid.NewGuid(),
             Name = request.Name,
             Kcal = request.Kcal,
             Proteins = request.Proteins,

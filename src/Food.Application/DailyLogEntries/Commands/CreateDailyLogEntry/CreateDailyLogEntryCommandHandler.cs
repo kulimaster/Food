@@ -27,7 +27,6 @@ public sealed class CreateDailyLogEntryCommandHandler : IRequestHandler<CreateDa
 
         var entity = new DailyLogEntry
         {
-            Id = Guid.NewGuid(),
             ItemId = request.ItemId,
             LogDate = request.LogDate ?? DateTime.Today,
             CreatedAt = DateTime.UtcNow
