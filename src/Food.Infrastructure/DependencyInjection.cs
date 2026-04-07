@@ -1,3 +1,4 @@
+using Food.Application.Common.Interfaces;
 using Food.Infrastructure.Persistence;
 using Food.Infrastructure.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
@@ -9,11 +10,14 @@ namespace Food.Infrastructure
     {
         public static IServiceCollection AddInfrastructure(this IServiceCollection services)
         {
-          services.AddDbContext<AppDbContext>((sp, options) =>
-          {
-            var pgConfig = sp.GetRequiredService<PostgresConfig>();
-            options.UseNpgsql(pgConfig.BuildConnectionString());
-          });
+            services.AddDbContext<AppDbContext>((sp, options) =>
+            {
+                var pgConfig = sp.GetRequiredService<PostgresConfig>();
+                options.UseNpgsql(pgConfig.BuildConnectionString());
+            });
+
+            services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
+
             return services;
         }
     }
