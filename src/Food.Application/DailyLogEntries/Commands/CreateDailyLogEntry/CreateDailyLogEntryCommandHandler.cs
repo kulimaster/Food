@@ -1,5 +1,4 @@
-﻿using Food.Application.Common.Interfaces;
-using Food.Domain.Entities;
+﻿using Food.Domain.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,9 +6,9 @@ namespace Food.Application.DailyLogEntries.Commands.CreateDailyLogEntry;
 
 public sealed class CreateDailyLogEntryCommandHandler : IRequestHandler<CreateDailyLogEntryCommand, Guid>
 {
-    private readonly IAppDbContext _context;
+    private readonly DbContext _context;
 
-    public CreateDailyLogEntryCommandHandler(IAppDbContext context)
+    public CreateDailyLogEntryCommandHandler(DbContext context)
     {
         _context = context;
     }
@@ -17,7 +16,7 @@ public sealed class CreateDailyLogEntryCommandHandler : IRequestHandler<CreateDa
     public async Task<Guid> Handle(CreateDailyLogEntryCommand request, CancellationToken cancellationToken)
     {
         // Ensure the referenced FoodItem exists; treat this as an application-level integrity check
-        var itemExists = await _context.FoodItems
+        var itemExists = await _context.Set<FoodItem>()
             .AsNoTracking()
             .AnyAsync(x => x.Id == request.ItemId, cancellationToken);
 
@@ -34,7 +33,7 @@ public sealed class CreateDailyLogEntryCommandHandler : IRequestHandler<CreateDa
             CreatedAt = DateTime.UtcNow
         };
 
-        await _context.AddDailyLogEntryAsync(entity, cancellationToken);
+        await _context.Set<DailyLogEntry>().AddAsync(entity, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
 
         return entity.Id;

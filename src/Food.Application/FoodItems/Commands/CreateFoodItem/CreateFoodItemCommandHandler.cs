@@ -1,14 +1,14 @@
-﻿using Food.Application.Common.Interfaces;
-using Food.Domain.Entities;
+﻿using Food.Domain.Entities;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 
 namespace Food.Application.FoodItems.Commands.CreateFoodItem;
 
 public sealed class CreateFoodItemCommandHandler : IRequestHandler<CreateFoodItemCommand, Guid>
 {
-    private readonly IAppDbContext _context;
+    private readonly DbContext _context;
 
-    public CreateFoodItemCommandHandler(IAppDbContext context)
+    public CreateFoodItemCommandHandler(DbContext context)
     {
         _context = context;
     }
@@ -26,7 +26,7 @@ public sealed class CreateFoodItemCommandHandler : IRequestHandler<CreateFoodIte
             Tags = request.Tags.ToList()
         };
 
-        await _context.AddFoodItemAsync(entity, cancellationToken);
+        await _context.Set<FoodItem>().AddAsync(entity, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
 
         return entity.Id;
